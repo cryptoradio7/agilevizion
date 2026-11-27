@@ -100,12 +100,16 @@ footer a{text-underline-offset:3px}
 
 /* Atelier : choix du cas à gauche, animation au centre */
 main>section.atelier{background:#050f1d;color:#fff;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start;padding-top:28px;padding-bottom:32px;padding-left:max(16px,calc((100% - 1320px)/2));padding-right:max(16px,calc((100% - 1320px)/2))}
-.choix{display:block;position:sticky;top:12px}
-.secteur{border-left:4px solid #ffffff22;padding:0 0 14px 14px}
-.secteur.ouvert{border-color:#ff5546}
-.choix button{display:block;width:100%;text-align:left;font:500 .98rem 'Schibsted Grotesk',sans-serif;color:#9db8d9;background:none;border:0;border-radius:10px;padding:7px 10px;cursor:pointer}
-.choix .titre-secteur{font-weight:900;font-size:1.1rem;color:#fff}
-.choix [data-cas][aria-pressed=true]{background:#fff;color:#07192b;font-weight:900}
+.entete-atelier{grid-column:1/-1;text-align:center;padding:6px 0 4px}
+.entete-atelier h2{margin:0 auto;font-size:clamp(1.7rem,3.4vw,2.5rem);color:#fff}
+.entete-atelier p{margin-top:6px;font-size:1.15rem;color:#9db8d9}
+.choix{display:grid;gap:8px;position:sticky;top:12px}
+.secteur{background:#ffffff0a;border-radius:16px;padding:6px;transition:background .3s}
+.secteur.ouvert{background:#ffffff14}
+.choix button{display:block;width:100%;text-align:left;font:500 .98rem 'Schibsted Grotesk',sans-serif;color:#b8cbe0;background:none;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;transition:background .2s,color .2s}
+.choix button:hover{background:#ffffff14;color:#fff}
+.choix .titre-secteur{font-weight:900;font-size:1.08rem;color:#fff}
+.choix [data-cas][aria-pressed=true],.choix [data-cas][aria-pressed=true]:hover{background:var(--bleu);color:#fff;font-weight:700}
 .lecteur{min-width:0;scroll-margin-top:8px}
 .lecteur h2{font-size:clamp(1.25rem,2.4vw,1.8rem);margin-bottom:4px;max-width:none}
 #histoire{color:#9db8d9;margin-bottom:12px}
@@ -258,8 +262,8 @@ main>section.atelier{background:#050f1d;color:#fff;display:grid;grid-template-co
  .criteres,.niveaux{grid-template-columns:1fr 1fr}.niveau{grid-template-columns:1fr}
  .liaison{border-top:0;border-left:4px dashed #6f9bff;padding:6px 10px;justify-self:center}
  main>section.atelier{grid-template-columns:minmax(0,1fr)}
- .choix{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .secteur{padding:0 0 0 8px}.secteur:not(.ouvert)>div{display:none}
+ .choix{position:static;grid-template-columns:1fr 1fr;align-items:start}
+ .secteur:not(.ouvert)>div{display:none}.secteur.ouvert{grid-column:1/-1}
  .etabli{grid-template-columns:minmax(0,1fr)}.centre,.panneau{min-width:0}
  .rail-etapes{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
  .rail-etapes li{padding:0}.rail-etapes li::before{display:none}
@@ -271,3 +275,15 @@ main>section.atelier{background:#050f1d;color:#fff;display:grid;grid-template-co
 @media(max-width:560px){.etapes,.etapes.trois{grid-template-columns:1fr}.etapes.six{grid-template-columns:1fr 1fr}.parcours li{grid-template-columns:1fr}.parcours time{grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .bande .offres article{background:#fff}
+.consigne{color:var(--gris);font-weight:500;margin-bottom:14px}
+.fil .consigne{margin-top:-12px}.centre .consigne{margin:0 0 -6px}
+.rail-etapes button:hover b{color:var(--bleu);text-decoration:underline}.rail-etapes button:hover i{border-color:var(--bleu)}
+.niveaux button:hover{border-color:var(--bleu)}
+
+/* Icônes : robot pour l'agent, silhouette pour l'humain, roue pour le logiciel */
+#qui{display:flex;align-items:center;gap:10px;max-width:17em}
+#qui::before,.ic-agent h4::before,.ic-humain h4::before,.ic-regle h4::before,.qui-agent b::before,.qui-humain b::before{content:"";flex:none;display:inline-block;width:30px;height:30px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#qui.agent,.ic-agent,.qui-agent{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M11%201h2v3h-2z%20M6%205h12a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203H6a3%203%200%200%201-3-3V8a3%203%200%200%201%203-3z%20M8.5%209a2%202%200%201%200%200%204a2%202%200%201%200%200-4z%20M15.5%209a2%202%200%201%200%200%204a2%202%200%201%200%200-4z%20M8%2015.5h8v1.8H8z%20M0%2010h2v5H0z%20M22%2010h2v5h-2z%20M7%2021h10v2H7z%27/%3E%3C/svg%3E")}
+#qui.humain,#qui.decision,.ic-humain,.qui-humain{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202a5%205%200%201%200%200%2010a5%205%200%201%200%200-10z%20M2.5%2022c0-5.5%204.3-8.5%209.5-8.5s9.5%203%209.5%208.5z%27/%3E%3C/svg%3E")}
+#qui.logiciel,.ic-regle{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.3%201h3.4l.5%203%201.7.7%202.5-1.8%202.4%202.4-1.8%202.5.7%201.7%203%20.5v3.4l-3%20.5-.7%201.7%201.8%202.5-2.4%202.4-2.5-1.8-1.7.7-.5%203h-3.4l-.5-3-1.7-.7-2.5%201.8-2.4-2.4%201.8-2.5-.7-1.7-3-.5v-3.4l3-.5.7-1.7-1.8-2.5%202.4-2.4%202.5%201.8%201.7-.7z%20M12%208a4%204%200%201%200%200%208a4%204%200%201%200%200-8z%27/%3E%3C/svg%3E")}
+.colonnes h4,.niveau b{display:flex;align-items:center;gap:10px}
