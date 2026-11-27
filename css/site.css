@@ -288,3 +288,7 @@ main>section.atelier{background:#050f1d;color:#fff;display:grid;grid-template-co
 #qui.logiciel,.ic-regle{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.3%201h3.4l.5%203%201.7.7%202.5-1.8%202.4%202.4-1.8%202.5.7%201.7%203%20.5v3.4l-3%20.5-.7%201.7%201.8%202.5-2.4%202.4-2.5-1.8-1.7.7-.5%203h-3.4l-.5-3-1.7-.7-2.5%201.8-2.4-2.4%201.8-2.5-.7-1.7-3-.5v-3.4l3-.5.7-1.7-1.8-2.5%202.4-2.4%202.5%201.8%201.7-.7z%20M12%208a4%204%200%201%200%200%208a4%204%200%201%200%200-8z%27/%3E%3C/svg%3E")}
 .colonnes h4,.niveau b{display:flex;align-items:center;gap:10px}
 #pas button.ici{background:linear-gradient(90deg,#fff var(--p,0%),#ffffff55 var(--p,0%))}
+/* Mobile : la page ne glisse jamais de côté */
+html,body{overflow-x:clip;overscroll-behavior-x:none}
+h1,h2,h3,.chapeau,footer{overflow-wrap:break-word}.chapeau{overflow-wrap:anywhere}
+@media(max-width:700px){table{min-width:0}th,td{padding:12px 6px}}
