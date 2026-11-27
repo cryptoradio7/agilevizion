@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<title>Durcissement CIS, ISO 27001, NIS2, DORA | AgileVizion</title>
+<meta name="description" content="Durcissement des systèmes, RSSI externalisé et conformité ISO 27001, NIS2 et DORA.">
+<meta name="author" content="Emmanuel Genesteix">
+<meta property="og:title" content="Durcissement CIS, ISO 27001, NIS2, DORA | AgileVizion">
+<meta property="og:description" content="Durcissement des systèmes, RSSI externalisé et conformité ISO 27001, NIS2 et DORA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agilevizion.com/cybersecurite.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://agilevizion.com/cybersecurite.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/durcissement.js" defer></script>
+</head>
+<body>
+<header class="haut"><a class="marque" href="index.html">AgileVizion</a>
+<nav aria-label="Principal"><a href="ia-agentique.html">IA agentique</a><a href="cybersecurite.html" aria-current="page">Cybersécurité et GRC</a><a href="index.html#references">Références</a><a class="bouton petit" href="#contact">Me contacter</a></nav></header>
+<main>
+
+<section class="ouverture">
+<h1>Durcissez ce qui tourne déjà.</h1>
+<p class="chapeau">Vos serveurs et vos postes sont souvent livrés avec des réglages trop ouverts. Fermez-les couche par couche, puis lancez l'attaque.</p>
+</section>
+<section class="demo sombre" aria-label="Démonstration : durcissement et attaque">
+<div class="commandes">
+<button class="bouton rouge" id="attaquer">Lancer l'attaque</button>
+<button class="bouton vert" id="tout">Tout durcir</button>
+<button class="bouton contour clair" id="raz">Remettre à zéro</button>
+<p class="score"><b id="score">0</b> / 15 réglages appliqués<span class="jauge"><i id="jauge"></i></span></p>
+</div>
+<p id="verdict" class="verdict" aria-live="polite">Cliquez sur les réglages, ou lancez l'attaque tel quel.</p>
+<div id="couches" class="couches"></div>
+<p class="note">Exemple simplifié, inspiré des CIS Benchmarks et CIS Controls. En réalité, chaque réglage est testé avant d'être appliqué.</p>
+</section>
+<section><h2>Un durcissement qui ne casse pas la production</h2>
+<ol class="etapes">
+<li><h3>Mesurer</h3><p>L'écart entre vos réglages et le référentiel CIS.</p></li>
+<li><h3>Prioriser</h3><p>Par risque et par effort, avec votre équipe.</p></li>
+<li><h3>Appliquer</h3><p>Test d'abord, retour arrière prévu, puis production.</p></li>
+<li><h3>Vérifier</h3><p>Nouvelle mesure et suivi des dérives.</p></li>
+</ol></section>
+<section><h2>Gouvernance, risques et conformité</h2><div class="offres"><article><h3>RSSI externalisé</h3><p>Piloter la sécurité, le registre des risques, les fournisseurs et le reporting à la direction, sans recruter à temps plein.</p><p class="livrable">Vous recevez : une feuille de route validée et des indicateurs.</p></article><article><h3>ISO 27001, NIS2, DORA</h3><p>Analyser les écarts, rédiger les politiques, préparer l'audit et l'échange avec le régulateur.</p><p class="livrable">Vous recevez : un plan d'actions et des documents tenus à jour.</p></article><article><h3>Continuité et crise</h3><p>Analyser l'impact métier, bâtir le plan de continuité et de reprise, simuler une crise.</p><p class="livrable">Vous recevez : un plan testé.</p></article></div></section>
+<section><h2>Vos six premiers mois</h2>
+<ol class="etapes trois">
+<li><h3>Mois 1 et 2</h3><p>État des lieux, actifs critiques, premières corrections.</p></li>
+<li><h3>Mois 3 et 4</h3><p>Politique de sécurité, comité, registre des risques.</p></li>
+<li><h3>Mois 5 et 6</h3><p>Feuille de route à 3 ans, tableau de bord, passation.</p></li>
+</ol></section>
+<section class="preuve"><h2>Du concret</h2><div class="offres">
+<article><h3>Commission européenne</h3><p>Audit de sécurité, remédiation jusqu'en production, plan de continuité repris par deux autres directions générales.</p></article>
+<article><h3>Parametriks Insurance</h3><p>Système de management ISO 27001 construit de zéro, 93 contrôles évalués, cadrage DORA.</p></article>
+<article><h3>SJL Jimenez Lunz</h3><p>Audit après incident, segmentation réseau, durcissement du pare-feu, plan de réponse et formation.</p></article>
+</div></section>
+
+<section id="contact" class="contact"><div><h2>Parlons de votre premier processus ou de votre priorité sécurité.</h2>
+<p>30 minutes, gratuites et sans engagement.</p></div>
+<div class="actions"><a class="bouton blanc" href="mailto:emmanuel.genesteix@agilevizion.com">emmanuel.genesteix@agilevizion.com</a>
+<a href="tel:+352661780807">+352 661 78 08 07</a>
+<a href="https://www.linkedin.com/in/genesteix-emmanuel" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
+</main>
+<footer>AgileVizion, Ehnen, Luxembourg. RCS Luxembourg A46385. TVA LU36976357.</footer>
+</body>
+</html>
