@@ -1,11 +1,22 @@
 /* Démonstration : l'attaque s'arrête à la première couche entièrement durcie. */
 (function () {
+  /* Chaque réglage : [faille constatée, correction appliquée] */
   var COUCHES = [
-    ['Postes', ['Double authentification', 'Droits administrateur retirés', 'Macros inconnues bloquées']],
-    ['Réseau', ['Flux fermés par défaut', 'Réseaux cloisonnés', 'Administration via VPN']],
-    ['Serveurs', ['Connexion root SSH désactivée', 'Correctifs appliqués', 'Services inutiles arrêtés']],
-    ['Conteneurs', ['Aucun conteneur privilégié', 'Exécution sans compte root', 'Images à jour']],
-    ['Données', ['Accès au strict nécessaire', 'Chiffrement activé', 'Sauvegarde isolée et testée']]
+    ['Postes', [['Un mot de passe volé suffit', 'Double authentification activée'],
+      ['Utilisateurs administrateurs de leur poste', 'Droits administrateur retirés'],
+      ['Les macros piégées s\'exécutent', 'Macros inconnues bloquées']]],
+    ['Réseau', [['Tous les flux sont autorisés', 'Flux fermés par défaut'],
+      ['Un poste atteint tous les serveurs', 'Réseaux cloisonnés'],
+      ['Administration exposée sur Internet', 'Administration réservée au VPN']]],
+    ['Serveurs', [['Connexion root SSH ouverte', 'Connexion root SSH désactivée'],
+      ['Correctifs en retard', 'Correctifs appliqués'],
+      ['Services inutiles actifs', 'Services inutiles arrêtés']]],
+    ['Conteneurs', [['Conteneurs en mode privilégié', 'Mode privilégié interdit'],
+      ['Applications lancées en root', 'Exécution sans compte root'],
+      ['Images obsolètes et vulnérables', 'Images mises à jour']]],
+    ['Données', [['Comptes avec tous les droits sur la base', 'Accès limités au strict nécessaire'],
+      ['Données lisibles en clair', 'Chiffrement activé'],
+      ['Sauvegarde effaçable par l\'attaquant', 'Sauvegarde isolée et testée']]]
   ];
   var $ = function (id) { return document.getElementById(id); };
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,11 +30,14 @@
     var etat = document.createElement('p');
     etat.className = 'etat';
     bloc.append(titre, etat);
-    c[1].forEach(function (nom) {
+    c[1].forEach(function (reglage) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'reglage';
-      b.textContent = nom;
+      b.textContent = reglage[0];
+      b.dataset.couche = c[0];
+      b.dataset.faille = reglage[0];
+      b.dataset.correction = reglage[1];
       b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', function () {
         b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
@@ -37,7 +51,29 @@
 
   function sure(bloc) { return !bloc.querySelector('.reglage[aria-pressed=false]'); }
   function dire(texte, classe) { $('verdict').textContent = texte; $('verdict').className = 'verdict ' + (classe || ''); }
+  function lister() {
+    ['ouvertes', 'securise'].forEach(function (id) {
+      var durci = id === 'securise';
+      var choix = document.querySelectorAll('.reglage[aria-pressed=' + durci + ']');
+      $(id).textContent = '';
+      choix.forEach(function (b) {
+        b.textContent = durci ? b.dataset.correction : b.dataset.faille;
+        var li = document.createElement('li');
+        var couche = document.createElement('b');
+        couche.textContent = b.dataset.couche + ' : ';
+        li.append(couche, b.textContent);
+        $(id).appendChild(li);
+      });
+      if (!choix.length) {
+        var vide = document.createElement('li');
+        vide.textContent = durci ? 'Rien pour le moment. Cliquez sur une faille.' : 'Aucune faille ouverte dans cet exemple.';
+        $(id).appendChild(vide);
+      }
+      $('nb-' + id).textContent = choix.length;
+    });
+  }
   function actualiser() {
+    lister();
     minuteries.forEach(clearTimeout);
     minuteries = [];
     blocs.forEach(function (b) {
@@ -78,4 +114,5 @@
   $('attaquer').addEventListener('click', attaquer);
   $('tout').addEventListener('click', function () { regler(true); });
   $('raz').addEventListener('click', function () { regler(false); });
+  lister();
 })();

@@ -29,17 +29,19 @@
 
 <section class="ouverture">
 <h1>Durcissez ce qui tourne déjà.</h1>
-<p class="chapeau">Vos serveurs et vos postes sont souvent livrés avec des réglages trop ouverts. Fermez-les couche par couche, puis lancez l'attaque.</p>
+<p class="chapeau">Vos serveurs et vos postes sont souvent livrés avec des réglages trop ouverts. Voici les failles. Corrigez-les une par une, puis lancez l'attaque.</p>
 </section>
 <section class="demo sombre" aria-label="Démonstration : durcissement et attaque">
 <div class="commandes">
 <button class="bouton rouge" id="attaquer">Lancer l'attaque</button>
 <button class="bouton vert" id="tout">Tout durcir</button>
 <button class="bouton contour clair" id="raz">Remettre à zéro</button>
-<p class="score"><b id="score">0</b> / 15 réglages appliqués<span class="jauge"><i id="jauge"></i></span></p>
+<p class="score"><b id="score">0</b> / 15 failles corrigées<span class="jauge"><i id="jauge"></i></span></p>
 </div>
-<p id="verdict" class="verdict" aria-live="polite">Cliquez sur les réglages, ou lancez l'attaque tel quel.</p>
+<p id="verdict" class="verdict" aria-live="polite">Cliquez sur une faille pour la corriger, ou lancez l'attaque tel quel.</p>
 <div id="couches" class="couches"></div>
+<div class="bilan"><div class="ouvertes"><h3>Failles encore ouvertes (<span id="nb-ouvertes">15</span>)</h3><ul id="ouvertes"></ul></div>
+<div class="securise"><h3>Ce qui est sécurisé (<span id="nb-securise">0</span>)</h3><ul id="securise"></ul></div></div>
 <p class="note">Exemple simplifié, inspiré des CIS Benchmarks et CIS Controls. En réalité, chaque réglage est testé avant d'être appliqué.</p>
 </section>
 <section><h2>Un durcissement qui ne casse pas la production</h2>
@@ -68,6 +70,6 @@
 <a href="tel:+352661780807">+352 661 78 08 07</a>
 <a href="https://www.linkedin.com/in/genesteix-emmanuel" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
 </main>
-<footer>AgileVizion, Ehnen, Luxembourg. RCS Luxembourg A46385. TVA LU36976357.</footer>
+<footer>AgileVizion. RCS Luxembourg A46385. TVA LU36976357.</footer>
 </body>
 </html>
