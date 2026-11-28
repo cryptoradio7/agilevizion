@@ -292,3 +292,46 @@ main>section.atelier{background:#050f1d;color:#fff;display:grid;grid-template-co
 html,body{overflow-x:clip;overscroll-behavior-x:none}
 h1,h2,h3,.chapeau,footer{overflow-wrap:break-word}.chapeau{overflow-wrap:anywhere}
 @media(max-width:700px){table{min-width:0}th,td{padding:12px 6px}}
+
+/* Lecteur : le scénario d'abord, puis la scène et l'étape en dessous */
+.lecteur{position:relative}
+.scenario{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px}
+.scenario h2{margin:0}
+#detail{font:500 .9rem 'Schibsted Grotesk',sans-serif;color:#9db8d9;background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px 0}
+#histoire{flex-basis:100%;margin:8px 0 0;color:#dbe8f7;font-size:1.1rem}
+.lecteur:not(.intro):not(.deplie) #histoire,.lecteur:not(.intro) #voir,.lecteur.intro #detail{display:none}
+.lecteur.intro .scenario{flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;min-height:440px;padding:32px clamp(20px,5vw,56px);border-radius:20px;background:radial-gradient(ellipse at 50% 55%,#113560,#071527 72%)}
+.lecteur.intro .scenario h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1}
+.lecteur.intro #histoire{flex-basis:auto;margin:0;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.5;color:#fff;max-width:32em}
+#voir{font:900 1.1rem 'Schibsted Grotesk',sans-serif;color:#fff;background:var(--bleu);border:0;border-radius:999px;padding:15px 30px;cursor:pointer}
+.lecteur.intro .scene{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none}
+.plateau{height:clamp(440px,100vh - 270px,620px)}
+.legende{min-height:76px;margin-bottom:12px;gap:14px}
+#qui{font-size:.82rem;padding:5px 12px}#qui::before{width:20px;height:20px}
+#texte{font-size:clamp(1rem,1.6vw,1.25rem);font-weight:700}
+.commandes-lecteur #oui:disabled,.commandes-lecteur #non:disabled{display:none}
+
+@media(max-width:900px){
+ /* Menu sur une ligne */
+ .haut{position:relative;gap:6px;padding-top:12px;padding-bottom:8px}
+ .haut nav{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;font-size:.9rem;white-space:nowrap;scrollbar-width:none}
+ .haut nav a.bouton{position:absolute;right:20px;top:10px}
+ .ouverture{padding-top:24px!important;padding-bottom:20px!important}
+ .ouverture .chapeau{font-size:1.05rem;margin-top:10px}
+ .atelier{row-gap:14px!important}
+ /* Métiers en onglets, cas en pastilles à faire glisser */
+ .choix{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;align-items:stretch}
+ .choix .secteur{display:contents}
+ .choix .titre-secteur{grid-row:1;font-size:.8rem;line-height:1.2;text-align:center;padding:8px 2px;border-radius:0;border-bottom:3px solid #ffffff22}
+ .choix .secteur.ouvert .titre-secteur{border-bottom-color:var(--bleu)}
+ .choix .secteur>div{grid-row:2;grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+ .choix .secteur:not(.ouvert)>div{display:none}
+ .choix [data-cas]{flex:none;width:auto;white-space:nowrap;font-size:.88rem;border-radius:999px;background:#ffffff14;padding:8px 14px}
+ .lecteur{scroll-margin-top:8px}
+}
+@media(max-width:700px){
+ .plateau{height:clamp(440px,100svh - 270px,580px);margin:10px 0}
+ .legende{min-height:104px;gap:6px;padding:10px 14px}
+ .lecteur:not(.intro) .scenario h2{font-size:1.05rem}
+ .lecteur.intro .scenario{min-height:0;padding:28px 20px}
+}

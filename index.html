@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<script src="js/scenario.js" defer></script>
 <script src="js/agents.js" defer></script>
 </head>
 <body>
@@ -32,13 +33,13 @@
 <section class="atelier" aria-label="Exemples d'agents par métier">
 <header class="entete-atelier"><h2>Exemples de cas d'usage</h2><p>Automatisation avec l'IA agentique</p></header>
 <nav class="choix" aria-label="Choisir un cas d'usage"><div class="secteur" data-secteur="0"><button type="button" class="titre-secteur" data-ouvrir>Cabinet juridique</button><div><button type="button" data-cas="CJ-01" aria-pressed="false">Rachat : 800 contrats</button><button type="button" data-cas="CJ-02" aria-pressed="false">Revue d'un bail</button><button type="button" data-cas="CJ-04" aria-pressed="false">Litige : 20 000 e-mails</button></div></div><div class="secteur" data-secteur="1"><button type="button" class="titre-secteur" data-ouvrir>Département IT</button><div><button type="button" data-cas="IT-04" aria-pressed="false">Faille à corriger</button><button type="button" data-cas="IT-01" aria-pressed="false">Messagerie bloquée</button><button type="button" data-cas="IT-03" aria-pressed="false">Compte volé</button></div></div><div class="secteur" data-secteur="2"><button type="button" class="titre-secteur" data-ouvrir>Banque</button><div><button type="button" data-cas="BQ-01" aria-pressed="false">Ouverture de comptes</button><button type="button" data-cas="BQ-03" aria-pressed="false">Liste de sanctions</button><button type="button" data-cas="BQ-07" aria-pressed="false">Anti-blanchiment</button></div></div><div class="secteur" data-secteur="3"><button type="button" class="titre-secteur" data-ouvrir>Cabinet comptable</button><div><button type="button" data-cas="CC-03" aria-pressed="false">Clôture mensuelle</button><button type="button" data-cas="CC-02" aria-pressed="false">Facture d'investissement</button><button type="button" data-cas="CC-06" aria-pressed="false">Alerte de trésorerie</button></div></div></nav>
-<div class="lecteur" id="lecteur">
-<h2 id="titre"></h2><p id="histoire"></p>
+<div class="lecteur intro" id="lecteur">
+<div class="scenario"><h2 id="titre"></h2><button type="button" id="detail" aria-expanded="false" aria-controls="histoire">Le scénario</button><p id="histoire"></p><button type="button" id="voir">▶ Voir l'agent au travail</button></div>
+<div class="scene"><div class="plateau" id="plateau"></div>
 <div class="legende" aria-live="polite"><span id="qui"></span><p id="texte"></p></div>
-<div class="plateau" id="plateau"></div>
 <div class="barre"><ol id="pas" aria-label="Étapes"></ol>
 <div class="commandes-lecteur"><button id="oui" class="plein" disabled>Oui</button><button id="non" disabled>Non</button>
-<button id="pause" class="lien">Pause</button><button id="rejouer" class="lien">Redémarrer</button></div></div>
+<button id="pause" class="lien">Pause</button><button id="rejouer" class="lien">Redémarrer</button></div></div></div>
 </div>
 </section>
 <section class="bande"><h2>Comment on y arrive</h2>
