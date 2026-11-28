@@ -1,22 +1,22 @@
 /* Démonstration : chaque faille corrigée passe du rouge au vert. */
 (function () {
-  /* Chaque réglage : [faille constatée, correction appliquée] */
+  /* Chaque réglage : [faille constatée, durcissement appliqué, type de solution] */
   var COUCHES = [
-    ['Réseau', [['Tous les flux sont autorisés', 'Flux fermés par défaut'],
-      ['Un poste atteint tous les serveurs', 'Réseaux cloisonnés'],
-      ['Administration exposée sur Internet', 'Administration réservée au VPN']]],
-    ['Serveurs', [['Connexion root SSH ouverte', 'Connexion root SSH désactivée'],
-      ['Correctifs en retard', 'Correctifs appliqués'],
-      ['Services inutiles actifs', 'Services inutiles arrêtés']]],
-    ['Conteneurs', [['Conteneurs en mode privilégié', 'Mode privilégié interdit'],
-      ['Applications lancées en root', 'Exécution sans compte root'],
-      ['Images obsolètes et vulnérables', 'Images mises à jour']]],
-    ['Données', [['Comptes avec tous les droits sur la base', 'Accès limités au strict nécessaire'],
-      ['Données lisibles en clair', 'Chiffrement activé'],
-      ['Sauvegarde effaçable par l\'attaquant', 'Sauvegarde isolée et testée']]],
-    ['Postes', [['Un mot de passe volé suffit', 'Double authentification activée'],
-      ['Utilisateurs administrateurs de leur poste', 'Droits administrateur retirés'],
-      ['Les macros piégées s\'exécutent', 'Macros inconnues bloquées']]]
+    ['Réseau', [['Tous les flux sont autorisés', 'Flux fermés par défaut', 'filtre'],
+      ['Un poste atteint tous les serveurs', 'Réseaux cloisonnés', 'filtre'],
+      ['Administration exposée sur Internet', 'Administration réservée au VPN', 'acces']]],
+    ['Serveurs', [['Connexion root SSH ouverte', 'Connexion root SSH désactivée', 'coupe'],
+      ['Correctifs en retard', 'Correctifs appliqués', 'maj'],
+      ['Services inutiles actifs', 'Services inutiles arrêtés', 'coupe']]],
+    ['Conteneurs', [['Conteneurs en mode privilégié', 'Mode privilégié interdit', 'acces'],
+      ['Applications lancées en root', 'Exécution sans compte root', 'acces'],
+      ['Images obsolètes et vulnérables', 'Images mises à jour', 'maj']]],
+    ['Données', [['Comptes avec tous les droits sur la base', 'Accès limités au strict nécessaire', 'acces'],
+      ['Données lisibles en clair', 'Chiffrement activé', 'chiffre'],
+      ['Sauvegarde effaçable par l\'attaquant', 'Sauvegarde isolée et testée', 'copie']]],
+    ['Postes', [['Un mot de passe volé suffit', 'Double authentification activée', 'acces'],
+      ['Utilisateurs administrateurs de leur poste', 'Droits administrateur retirés', 'acces'],
+      ['Les macros piégées s\'exécutent', 'Macros inconnues bloquées', 'coupe']]]
   ];
   var $ = function (id) { return document.getElementById(id); };
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,7 +33,7 @@
     c[1].forEach(function (reglage) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'reglage';
+      b.className = 'reglage t-' + reglage[2];
       b.textContent = reglage[0];
       b.dataset.couche = c[0];
       b.dataset.faille = reglage[0];
@@ -53,7 +53,9 @@
   function dire(texte, classe) { $('verdict').textContent = texte; $('verdict').className = 'verdict ' + (classe || ''); }
   function libeller() {
     document.querySelectorAll('.reglage').forEach(function (b) {
-      b.textContent = b.getAttribute('aria-pressed') === 'true' ? b.dataset.correction : b.dataset.faille;
+      var sur = b.getAttribute('aria-pressed') === 'true';
+      b.textContent = sur ? b.dataset.correction : b.dataset.faille;
+      b.setAttribute('aria-label', (sur ? 'Durcissement : ' : 'Faille : ') + b.textContent);
     });
   }
   function actualiser() {
