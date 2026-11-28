@@ -307,15 +307,16 @@ h1,h2,h3,.chapeau,footer{overflow-wrap:break-word}.chapeau{overflow-wrap:anywher
 @media(max-width:900px){
  /* Menu sur une ligne */
  .haut{position:relative;gap:6px;padding-top:12px;padding-bottom:8px}
- .haut nav{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;font-size:.9rem;white-space:nowrap;scrollbar-width:none}
+ .haut nav{flex-basis:100%;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:6px;font-size:.82rem;line-height:1.25;text-align:center}
+ .haut nav a:not(.bouton){padding:6px 0}
  .haut nav a.bouton{position:absolute;right:20px;top:10px}
  .ouverture{padding-top:24px!important;padding-bottom:20px!important}
  .ouverture .chapeau{font-size:1.05rem;margin-top:10px}
  .atelier{row-gap:14px!important}
  /* Métiers en onglets, cas en pastilles à faire glisser */
- .choix{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;align-items:stretch}
+ .choix{grid-template-columns:repeat(4,auto);gap:8px 4px;align-items:stretch}
  .choix .secteur{display:contents}
- .choix .titre-secteur{grid-row:1;font-size:.8rem;line-height:1.2;text-align:center;padding:8px 2px;border-radius:0;border-bottom:3px solid #ffffff22}
+ .choix .titre-secteur{grid-row:1;font-size:.76rem;line-height:1.2;text-align:center;padding:8px 2px;border-radius:0;border-bottom:3px solid #ffffff22}
  .choix .secteur.ouvert .titre-secteur{border-bottom-color:var(--bleu)}
  .choix .secteur>div{grid-row:2;grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
  .choix .secteur:not(.ouvert)>div{display:none}
@@ -398,3 +399,15 @@ h1,h2,h3,.chapeau,footer{overflow-wrap:break-word}.chapeau{overflow-wrap:anywher
 .t-coupe{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v9M7%206a8%208%200%201%200%2010%200%22/%3E%3C/svg%3E")}
 .t-chiffre{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%2214%22%20height%3D%2210%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M8%2011V7a4%204%200%200%201%208%200v4%22/%3E%3C/svg%3E")}
 .t-copie{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22/%3E%3Cpath%20d%3D%22M4%205v14c0%201.7%203.600%203%208%203s8-1.300%208-3V5M4%2012c0%201.700%203.600%203%208%203s8-1.300%208-3%22/%3E%3C/svg%3E")}
+
+/* Vitesse de lecture des animations */
+.vitesse{display:flex;margin-left:auto;border:2px solid #ffffff33;border-radius:999px;padding:2px}
+.vitesse button{font:700 .85rem 'Schibsted Grotesk',sans-serif;color:#b8cbe0;background:none;border:0;border-radius:999px;padding:5px 14px;cursor:pointer}
+.vitesse button[aria-pressed=true]{background:#fff;color:#07192b}
+/* À propos : compétences à droite du parcours */
+.carriere{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
+.carriere aside{display:grid;gap:12px}.carriere aside h2{margin-bottom:12px}
+.carriere article{background:#fff;border-radius:var(--r);border-top:6px solid var(--bleu);padding:16px 18px}
+.carriere h3{font-weight:900}.carriere article ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.carriere article li{background:var(--brume);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:500}
+@media(max-width:900px){.carriere{grid-template-columns:minmax(0,1fr);gap:32px}}
