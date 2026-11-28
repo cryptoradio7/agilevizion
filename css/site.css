@@ -232,17 +232,17 @@ main>section.atelier{background:#050f1d;color:#fff;display:grid;grid-template-co
 .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .modes button{font:700 1rem 'Schibsted Grotesk',sans-serif;border:2px solid var(--encre);background:#fff;color:var(--encre);border-radius:999px;padding:10px 20px;cursor:pointer}
 .modes button[aria-pressed=true]{background:var(--encre);color:#fff}
-.architecture .schema{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;gap:12px;align-items:stretch;background:var(--nuit);border:5px solid var(--vert);border-radius:24px;padding:18px;color:#fff}
-.rempart{grid-column:1/-1;text-align:center;font-weight:700;color:var(--menthe)}
-.zone{border-radius:var(--r);padding:16px;background:#ffffff10;border:3px solid #3ee6a8;display:flex;flex-direction:column;gap:10px;transition:border-color .4s,background .4s}
-.zone em{align-self:flex-start;font-style:normal;font-weight:900;font-size:.8rem;border-radius:999px;padding:4px 12px;background:var(--menthe);color:var(--encre)}
+.architecture .schema{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;gap:12px;align-items:stretch;background:var(--brume);border:1px solid #cfdbe8;border-radius:24px;padding:18px}
+.rempart{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding-bottom:6px}.rempart b{flex-basis:100%;text-align:center;font-weight:900}.rempart span{font-size:.85rem;font-weight:500;background:#fff;border:1px solid #b5ddce;border-radius:999px;padding:4px 12px}
+.zone{border-radius:var(--r);padding:16px;background:#fff;border:2px solid #9fd6c2;display:flex;flex-direction:column;gap:10px;transition:border-color .4s,background .4s}
+.zone em{align-self:flex-start;font-style:normal;font-weight:700;font-size:.8rem;border-radius:999px;padding:4px 12px;background:#d9f7eb;color:#04543c}
 .zone em::after{content:"Chez vous"}
-.zone ul{list-style:none;display:grid;gap:7px}.zone li{background:#fff;color:var(--encre);border-radius:9px;padding:9px;text-align:center;font-weight:700;font-size:.93rem}
-[data-vue=cloud] .z-harnais,[data-vue=cloud] .z-modele{border-color:#7fa6ff;background:#1457ff33}
-[data-vue=cloud] .z-harnais em,[data-vue=cloud] .z-modele em{background:#7fa6ff}
+.zone ul{list-style:none;display:grid;gap:7px}.zone li{background:var(--brume);color:var(--encre);border-radius:9px;padding:9px;text-align:center;font-weight:700;font-size:.93rem}
+[data-vue=cloud] .z-harnais,[data-vue=cloud] .z-modele{border-color:#adc4f7;background:#f6f9ff}
+[data-vue=cloud] .z-harnais em,[data-vue=cloud] .z-modele em{background:#e3ecff;color:#0b3a9e}
 [data-vue=cloud] .z-harnais em::after,[data-vue=cloud] .z-modele em::after{content:"Cloud"}
-[data-vue=hybride] .z-modele{border-color:#ffc02e;background:#ffc02e22}[data-vue=hybride] .z-modele em{background:#ffc02e}[data-vue=hybride] .z-modele em::after{content:"Cloud et chez vous"}
-.liaison{align-self:center;text-align:center;font-weight:900;font-size:.8rem;color:#9db8d9;border-top:4px dashed #6f9bff;padding-top:6px;min-width:62px}
+[data-vue=hybride] .z-modele{border-color:#ecd08a;background:#fffbf0}[data-vue=hybride] .z-modele em{background:#fff0cc;color:#6b4a00}[data-vue=hybride] .z-modele em::after{content:"Cloud et chez vous"}
+.liaison{align-self:center;text-align:center;font-weight:700;font-size:.8rem;color:var(--gris);border-top:3px dashed #8fa9d6;padding-top:6px;min-width:62px}
 .bilan-mode{margin-top:16px;font-size:1.15rem;font-weight:700}
 
 /* À propos */
@@ -258,7 +258,7 @@ main>section.atelier{background:#050f1d;color:#fff;display:grid;grid-template-co
  .refs{grid-template-columns:1fr 1fr}
  .score{margin-left:0;width:100%}.reglage{flex:none}
  .criteres,.niveaux{grid-template-columns:1fr 1fr}.niveau{grid-template-columns:1fr}
- .liaison{border-top:0;border-left:4px dashed #6f9bff;padding:6px 10px;justify-self:center}
+ .liaison{border-top:0;border-left:3px dashed #8fa9d6;padding:6px 10px;justify-self:center}
  main>section.atelier{grid-template-columns:minmax(0,1fr)}
  .choix{position:static;grid-template-columns:1fr 1fr;align-items:start}
  .secteur:not(.ouvert)>div{display:none}.secteur.ouvert{grid-column:1/-1}
