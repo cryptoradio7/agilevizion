@@ -20,24 +20,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<script src="js/durcissement.js" defer></script>
+<link rel="stylesheet" href="css/site.css?v=20261128">
+<script src="js/durcissement.js?v=20261128" defer></script>
 </head>
 <body>
 <header class="haut"><a class="marque" href="index.html">AgileVizion</a>
 <nav aria-label="Principal"><a href="index.html">IA agentique</a><a href="cybersecurite.html" aria-current="page">Cybersécurité et GRC</a><a href="approche.html">Mon approche</a><a href="a-propos.html">À propos</a><a class="bouton petit" href="#contact">Me contacter</a></nav></header>
 <main>
-<section class="ouverture"><h1>Protégez votre organisation, en commençant par les risques majeurs.</h1><p class="chapeau">De la mise en conformité aux mesures appliquées sur vos systèmes. En mission ou en RSSI externalisé.</p></section>
+<section class="ouverture"><h1>Protégez votre organisation, en commençant par les risques majeurs.</h1><p class="chapeau">De la mise en conformité aux mesures appliquées sur vos systèmes. En mission ou en RSSI externalisé.</p>
+<nav class="fil-etapes" aria-label="Les trois étapes"><a href="#identifier"><i>1</i>Identifier</a><a href="#decider"><i>2</i>Décider</a><a href="#appliquer"><i>3</i>Appliquer</a></nav></section>
 
-<section class="ecarts"><h2>1. Identifier les écarts</h2>
+<section class="etape" id="identifier"><h2><i>1</i>Identifier les écarts</h2>
 <ul class="sources"><li><h3>Vos obligations</h3><p>NIS2, DORA, ISO 27001</p></li><li><h3>Votre informatique</h3><p>Systèmes et prestataires</p></li><li><h3>Vos risques</h3><p>Ce qui peut arriver, et avec quel impact</p></li></ul>
-<p class="resultat">Les écarts à combler</p></section>
-<section class="bande"><h2>2. Décider la feuille de route, priorisée par le risque</h2>
+<div class="resultat"><b>3 écarts trouvés</b><span>Prestataires non suivis</span><span>Pas de double authentification</span><span>Pas de procédure d'incident</span></div></section>
+<section class="bande etape lie" id="decider"><h2><i>2</i>Les classer par risque et décider</h2>
 <ol class="route"><li class="critique"><b>Critique</b><span>Comptes sans double authentification</span><time>0 à 3 mois</time></li><li class="eleve"><b>Élevé</b><span>Aucune procédure de déclaration d'incident</span><time>3 à 6 mois</time></li><li class="modere"><b>Modéré</b><span>Prestataires informatiques non suivis</span><time>6 à 12 mois</time></li></ol>
 <p class="note">Exemple. Les délais tiennent aussi compte des échéances légales et de l'effort.</p>
 <p class="suite"><button class="bouton" id="valider-route">Valider la feuille de route</button> <b id="route-ok" aria-live="polite"></b></p></section>
-<section class="demo-cyber" aria-label="Démonstration : sécurisation d'un système">
-<h2 id="mesures">3. Appliquer les mesures de renforcement</h2>
+<section class="demo-cyber etape lie" id="appliquer" aria-label="Démonstration : sécurisation d'un système">
+<h2 id="mesures"><i>3</i>Appliquer les mesures</h2>
+<p class="renvoi">La priorité <b>Critique</b> est repérée ci-dessous.</p>
 <div class="commandes"><button class="bouton vert" id="tout">Tout sécuriser</button><button class="bouton contour clair" id="raz">Remettre à zéro</button>
 <p class="score"><b id="score">0</b> / 15 failles corrigées<span class="jauge"><i id="jauge"></i></span></p></div>
 <p id="verdict" class="verdict" aria-live="polite">15 failles ouvertes. Cliquez sur une faille pour la corriger.</p>

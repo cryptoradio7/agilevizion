@@ -39,6 +39,8 @@
       b.dataset.faille = reglage[0];
       b.dataset.correction = reglage[1];
       b.setAttribute('aria-pressed', 'false');
+      /* La priorité critique de la feuille de route */
+      if (reglage[0] === 'Un mot de passe volé suffit') b.classList.add('prioritaire');
       b.addEventListener('click', function () {
         b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
         actualiser();
