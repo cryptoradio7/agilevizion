@@ -329,9 +329,19 @@ h1,h2,h3,.chapeau,footer{overflow-wrap:break-word}.chapeau{overflow-wrap:anywher
  .choix [data-cas]{flex:none;width:auto;white-space:nowrap;font-size:.88rem;border-radius:999px;background:#ffffff14;padding:8px 14px}
  .lecteur{scroll-margin-top:8px}
 }
+@media(max-width:700px) and (min-height:820px){.plateau{height:560px;zoom:1;border-radius:20px}}
 @media(max-width:700px){
- .plateau{height:clamp(440px,100svh - 270px,580px);margin:10px 0}
- .legende{min-height:104px;gap:6px;padding:10px 14px}
- .lecteur:not(.intro) .scenario h2{font-size:1.05rem}
+ /* Scènes dessinées pour 560 px de haut : réduites pour garder étape et commandes à l'écran */
+ .plateau{height:560px;zoom:.78;margin:8px 0;border-radius:26px}
+ .legende{min-height:96px;gap:4px;padding:8px 12px;margin-bottom:8px}
+ #qui::before{width:16px;height:16px}
+ .lecteur:not(.intro) .scenario h2{display:inline;font-size:.98rem;line-height:1.25}
+ .lecteur:not(.intro) .scenario{display:block}
+ #detail{padding:0 0 0 8px;font-size:.82rem}
+ .scene>.barre{gap:8px}
+ #pas{min-width:120px;gap:4px}
+ .commandes-lecteur button{padding:6px 18px;font-size:.92rem}
+ .commandes-lecteur button.lien{padding:4px;font-size:.82rem}
+ .commandes-lecteur{margin-left:auto}
  .lecteur.intro .scenario{min-height:0;padding:28px 20px}
 }
