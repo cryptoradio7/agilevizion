@@ -262,8 +262,6 @@ main>section.atelier{background:#050f1d;color:#fff;display:grid;grid-template-co
  .criteres,.niveaux{grid-template-columns:1fr 1fr}.niveau{grid-template-columns:1fr}
  .liaison{border-top:0;border-left:3px dashed #8fa9d6;padding:6px 10px;justify-self:center}
  main>section.atelier{grid-template-columns:minmax(0,1fr)}
- .choix{position:static;grid-template-columns:1fr 1fr;align-items:start}
- .secteur:not(.ouvert)>div{display:none}.secteur.ouvert{grid-column:1/-1}
  .etabli{grid-template-columns:minmax(0,1fr)}.centre,.panneau{min-width:0}
  .rail-etapes{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
  .rail-etapes li{padding:0}.rail-etapes li::before{display:none}
@@ -305,23 +303,29 @@ h1,h2,h3,.chapeau,footer{overflow-wrap:break-word}.chapeau{overflow-wrap:anywher
 .commandes-lecteur #oui:disabled,.commandes-lecteur #non:disabled{display:none}
 
 @media(max-width:900px){
- /* Menu sur une ligne */
- .haut{position:relative;gap:6px;padding-top:12px;padding-bottom:8px}
- .haut nav{flex-basis:100%;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:6px;font-size:.82rem;line-height:1.25;text-align:center}
- .haut nav a:not(.bouton){padding:6px 0}
- .haut nav a.bouton{position:absolute;right:20px;top:10px}
+ /* Menu : un bouton, un panneau */
+ /* La mise en forme des nav annule le masquage natif des panneaux fermés */
+ nav[popover]:not(:popover-open){display:none}
+ .haut{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
+ .menu-ouvrir{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:14px;background:var(--brume);cursor:pointer}
+ .menu-ouvrir::before{content:"";width:22px;height:16px;background:linear-gradient(var(--encre) 0 0) top/100% 3px,linear-gradient(var(--encre) 0 0) center/100% 3px,linear-gradient(var(--encre) 0 0) bottom/100% 3px;background-repeat:no-repeat}
+ .haut nav:popover-open{display:flex;flex-direction:column;align-items:stretch;gap:4px;position:fixed;inset:76px 12px auto 12px;width:auto;margin:0;padding:12px;border:0;border-radius:22px;background:#fff;color:var(--encre);box-shadow:0 24px 60px #07192b55}
+ .haut nav a{padding:14px 16px;border-radius:14px;font-size:1.1rem}
+ .haut nav a[aria-current]{background:var(--brume);font-weight:700}
+ .haut nav a.bouton{text-align:center;margin-top:8px}
+ nav[popover]::backdrop{background:#07192b99}
  .ouverture{padding-top:24px!important;padding-bottom:20px!important}
  .ouverture .chapeau{font-size:1.05rem;margin-top:10px}
  .atelier{row-gap:14px!important}
- /* Métiers en onglets, cas en pastilles à faire glisser */
- .choix{grid-template-columns:repeat(4,auto);gap:8px 4px;align-items:stretch}
- .choix .secteur{display:contents}
- .choix .titre-secteur{grid-row:1;font-size:.76rem;line-height:1.2;text-align:center;padding:8px 2px;border-radius:0;border-bottom:3px solid #ffffff22}
- .choix .secteur.ouvert .titre-secteur{border-bottom-color:var(--bleu)}
- .choix .secteur>div{grid-row:2;grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
- .choix .secteur:not(.ouvert)>div{display:none}
- .choix [data-cas]{flex:none;width:auto;white-space:nowrap;font-size:.88rem;border-radius:999px;background:#ffffff14;padding:8px 14px}
- .lecteur{scroll-margin-top:8px}
+ /* Cas d'usage : un bouton qui résume, un panneau qui liste tout */
+ .choisir{display:grid;grid-template-columns:1fr auto;column-gap:12px;position:sticky;top:8px;z-index:7;text-align:left;color:#fff;background:#13294a;border:1px solid #ffffff33;border-radius:18px;padding:10px 18px;cursor:pointer;box-shadow:0 8px 24px #0008;font-family:'Schibsted Grotesk',sans-serif}
+ .choisir small{font-size:.78rem;color:#9db8d9}.choisir b{grid-column:1;font-size:1.05rem}
+ .choisir::after{content:"▾";grid-column:2;grid-row:1/3;align-self:center;font-size:1.4rem}
+ .choix:popover-open{display:grid;grid-template-columns:1fr;gap:10px;align-content:start;position:fixed;inset:auto 0 0 0;width:100%;max-width:none;max-height:86svh;overflow:auto;margin:0;padding:16px;border:0;border-radius:24px 24px 0 0;background:#0b1a30;color:#fff}
+ .choix .titre-secteur{pointer-events:none;font-size:.85rem;color:#9db8d9;padding:4px 8px}
+ .choix .secteur>div{display:grid;gap:4px}
+ .choix [data-cas]{font-size:1.05rem;padding:11px 14px}
+ .lecteur{scroll-margin-top:82px}
 }
 @media(max-width:700px) and (min-height:820px){.plateau{height:560px;zoom:1;border-radius:20px}}
 @media(max-width:700px){
@@ -411,3 +415,16 @@ h1,h2,h3,.chapeau,footer{overflow-wrap:break-word}.chapeau{overflow-wrap:anywher
 .carriere h3{font-weight:900}.carriere article ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .carriere article li{background:var(--brume);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:500}
 @media(max-width:900px){.carriere{grid-template-columns:minmax(0,1fr);gap:32px}}
+
+/* Pause, reprise et redémarrage en symboles */
+.commandes-lecteur button.icone{display:grid;place-items:center;width:42px;height:42px;padding:0;font-size:0;border-radius:50%;background:#ffffff10}
+.commandes-lecteur button.icone::before{content:"";width:20px;height:20px;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#pause{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%204h4v16H6zM14%204h4v16h-4z%22/%3E%3C/svg%3E")}
+#pause.arrete{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M7%204l13%208-13%208z%22/%3E%3C/svg%3E")}
+#rejouer{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%2012a8%208%200%201%200%202.5-5.8M4%203v5h5%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")}
+
+@media(min-width:901px){
+ .menu-ouvrir,.choisir{display:none}
+ .haut nav[popover]{display:flex;position:static;inset:auto;width:auto;height:auto;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit}
+ .choix[popover]{display:grid;position:sticky;inset:auto;top:12px;width:auto;height:auto;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit}
+}
