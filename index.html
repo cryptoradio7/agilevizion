@@ -20,26 +20,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261128g">
-<script src="js/agents.js?v=20261128g" defer></script>
-<script src="js/vitesse.js?v=20261128g" defer></script>
+<link rel="stylesheet" href="css/site.css?v=20261128i">
+<script src="js/agents.js?v=20261128i" defer></script>
+<script src="js/vitesse.js?v=20261128i" defer></script>
+<script src="js/menu.js?v=20261128i" defer></script>
 </head>
 <body>
 <header class="haut"><a class="marque" href="index.html">AgileVizion</a>
-<nav aria-label="Principal"><a href="index.html" aria-current="page">IA agentique</a><a href="cybersecurite.html">Cybersécurité et GRC</a><a href="approche.html">Mon approche</a><a href="a-propos.html">À propos</a><a class="bouton petit" href="#contact">Me contacter</a></nav></header>
+<button type="button" class="menu-ouvrir" popovertarget="menu" aria-label="Menu"></button>
+<nav id="menu" popover aria-label="Principal"><a href="index.html" aria-current="page">IA agentique</a><a href="cybersecurite.html">Cybersécurité et GRC</a><a href="approche.html">Mon approche</a><a href="a-propos.html">À propos</a><a class="bouton petit" href="#contact">Me contacter</a></nav></header>
 <main>
 <section class="ouverture"><h1>Des agents IA qui travaillent. Vos équipes qui décident.</h1><p class="chapeau">Je conçois et mets en place vos agents IA, dans un environnement sécurisé. Choisissez votre métier et regardez un exemple.</p></section>
 
 <section class="atelier" aria-label="Exemples d'agents par métier">
 <header class="entete-atelier"><h2>Exemples de cas d'usage</h2><p>Automatisation avec l'IA agentique</p></header>
-<nav class="choix" aria-label="Choisir un cas d'usage"><div class="secteur" data-secteur="0"><button type="button" class="titre-secteur" data-ouvrir>Cabinet juridique</button><div><button type="button" data-cas="CJ-01" aria-pressed="false">Rachat : 800 contrats</button><button type="button" data-cas="CJ-02" aria-pressed="false">Revue d'un bail</button><button type="button" data-cas="CJ-04" aria-pressed="false">Litige : 20 000 e-mails</button></div></div><div class="secteur" data-secteur="3"><button type="button" class="titre-secteur" data-ouvrir>Cabinet comptable</button><div><button type="button" data-cas="CC-02" aria-pressed="false">Facture d'investissement</button><button type="button" data-cas="CC-03" aria-pressed="false">Clôture mensuelle</button><button type="button" data-cas="CC-06" aria-pressed="false">Alerte de trésorerie</button></div></div><div class="secteur" data-secteur="2"><button type="button" class="titre-secteur" data-ouvrir>Banque</button><div><button type="button" data-cas="BQ-01" aria-pressed="false">Ouverture de comptes</button><button type="button" data-cas="BQ-03" aria-pressed="false">Liste de sanctions</button><button type="button" data-cas="BQ-07" aria-pressed="false">Anti-blanchiment</button></div></div><div class="secteur" data-secteur="1"><button type="button" class="titre-secteur" data-ouvrir>Département IT</button><div><button type="button" data-cas="IT-01" aria-pressed="false">Messagerie bloquée</button><button type="button" data-cas="IT-03" aria-pressed="false">Compte volé</button><button type="button" data-cas="IT-04" aria-pressed="false">Faille à corriger</button></div></div></nav>
+<button type="button" class="choisir" popovertarget="cas"><small id="cas-metier">Cas d'usage</small><b id="cas-nom">Choisir</b></button>
+<nav class="choix" id="cas" popover aria-label="Choisir un cas d'usage"><div class="secteur" data-secteur="0"><button type="button" class="titre-secteur" data-ouvrir>Cabinet juridique</button><div><button type="button" data-cas="CJ-01" aria-pressed="false">Rachat : 800 contrats</button><button type="button" data-cas="CJ-02" aria-pressed="false">Revue d'un bail</button><button type="button" data-cas="CJ-04" aria-pressed="false">Litige : 20 000 e-mails</button></div></div><div class="secteur" data-secteur="3"><button type="button" class="titre-secteur" data-ouvrir>Cabinet comptable</button><div><button type="button" data-cas="CC-02" aria-pressed="false">Facture d'investissement</button><button type="button" data-cas="CC-03" aria-pressed="false">Clôture mensuelle</button><button type="button" data-cas="CC-06" aria-pressed="false">Alerte de trésorerie</button></div></div><div class="secteur" data-secteur="2"><button type="button" class="titre-secteur" data-ouvrir>Banque</button><div><button type="button" data-cas="BQ-01" aria-pressed="false">Ouverture de comptes</button><button type="button" data-cas="BQ-03" aria-pressed="false">Liste de sanctions</button><button type="button" data-cas="BQ-07" aria-pressed="false">Anti-blanchiment</button></div></div><div class="secteur" data-secteur="1"><button type="button" class="titre-secteur" data-ouvrir>Département IT</button><div><button type="button" data-cas="IT-01" aria-pressed="false">Messagerie bloquée</button><button type="button" data-cas="IT-03" aria-pressed="false">Compte volé</button><button type="button" data-cas="IT-04" aria-pressed="false">Faille à corriger</button></div></div></nav>
 <div class="lecteur" id="lecteur">
 <div class="scenario"><h2 id="titre"></h2><p id="histoire"></p></div>
 <div class="scene"><div class="plateau" id="plateau"></div>
 <div class="legende" aria-live="polite"><span id="qui"></span><p id="texte"></p></div>
 <div class="barre"><ol id="pas" aria-label="Étapes"></ol>
 <div class="commandes-lecteur"><button id="oui" class="plein" disabled>Oui</button><button id="non" disabled>Non</button>
-<button id="pause" class="lien">Pause</button><button id="rejouer" class="lien">Redémarrer</button></div>
+<button id="pause" class="icone" aria-label="Pause" title="Pause">Pause</button><button id="rejouer" class="icone" aria-label="Redémarrer" title="Redémarrer">Redémarrer</button></div>
 <div class="vitesse" role="group" aria-label="Vitesse de lecture"><button type="button" data-vitesse-choix="0.65" aria-pressed="false">Lent</button><button type="button" data-vitesse-choix="1" aria-pressed="true">Normal</button><button type="button" data-vitesse-choix="1.5" aria-pressed="false">Rapide</button></div></div></div>
 </div>
 </section>
